@@ -1,9 +1,7 @@
 // app.jsx
-// import { Link, Route, Routes } from "react-router-dom";
+
 import { Link, Route, Routes } from "react-router-dom";
 import Home from "./pages/Home";
-import BasicFormPage from "./pages/basicFormPage";
-import HookFormPage from "./pages/hookFormPage";
 
 function App() {
   return (
@@ -12,19 +10,11 @@ function App() {
         <Link to="/" className="text-blue-600 hover:underline">
           Home
         </Link>
-        <Link to="/basic-form" className="text-blue-600 hover:underline">
-          Basic Form
-        </Link>
-        <Link to="/hook-form" className="text-blue-600 hover:underline">
-          Hook Form
-        </Link>
       </nav>
 
       <main className="w-full mx-auto p-4">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/basic-form" element={<BasicFormPage />} />
-          <Route path="/hook-form" element={<HookFormPage />} />
         </Routes>
       </main>
     </div>
