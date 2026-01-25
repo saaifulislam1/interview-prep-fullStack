@@ -1,7 +1,7 @@
 // app.jsx
 
 import { Link, Route, Routes } from "react-router-dom";
-import Home from "./pages/Home";
+import Search from "./pages/Search";
 
 function App() {
   return (
@@ -14,7 +14,7 @@ function App() {
 
       <main className="w-full mx-auto p-4">
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/search" element={<Search />} />
         </Routes>
       </main>
     </div>
