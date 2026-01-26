@@ -1,5 +1,4 @@
 // app.jsx
-
 import { Link, Route, Routes } from "react-router-dom";
 import Search from "./pages/Search";
 
