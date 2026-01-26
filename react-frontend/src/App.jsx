@@ -10,6 +10,9 @@ function App() {
         <Link to="/" className="text-blue-600 hover:underline">
           Home
         </Link>
+        <Link to="/search" className="text-blue-600 hover:underline">
+          Debouce Search
+        </Link>
       </nav>
 
       <main className="w-full mx-auto p-4">
