@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- A box for transition -->
+    <p>A box for transition</p>
+    <div class="box"></div>
+  </body>
+  <style>
+    /* Bssic */
+    .box {
+      background: red;
+      height: 200px;
+      width: 200px;
+      transition: all 2s ease 0.7s;
+      /* ease is the delay time after the hover */
+      /* transition: property duration timing-function delay; */
+    }
+    .box:hover {
+      width: 800px;
+      height: 400px;
+      background: rgb(146, 36, 146);
+    }
+  </style>
+</html>
