@@ -1,6 +1,7 @@
 // app.jsx
 import { Link, Route, Routes } from "react-router-dom";
 import Search from "./pages/Search";
+import SimpleForm from "./pages/SimpleForm";
 
 function App() {
   return (
@@ -12,11 +13,15 @@ function App() {
         <Link to="/search" className="text-blue-600 hover:underline">
           Debouce Search
         </Link>
+        <Link to="/simple-form" className="text-blue-600 hover:underline">
+        Simple Form
+        </Link>
       </nav>
 
       <main className="w-full mx-auto p-4">
         <Routes>
           <Route path="/search" element={<Search />} />
+          <Route path="/simple-form" element={<SimpleForm />} />
         </Routes>
       </main>
     </div>
