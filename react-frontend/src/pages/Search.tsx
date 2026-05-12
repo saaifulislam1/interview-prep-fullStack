@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
-import SearcInput from "../components/SearcInput.js";
-import { UserList } from "../components/UserList.js";
+import SearcInput from "../components/debounceSearch/SearcInput.js";
+import { UserList } from "../components/debounceSearch/UserList.js";
 import { useDebouceValue } from "../hooks/useDebounceSearch.js";
 import type { User } from "../types/User.js";
 import { includes } from "zod";

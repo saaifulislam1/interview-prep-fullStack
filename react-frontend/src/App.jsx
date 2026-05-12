@@ -1,24 +1,55 @@
 // app.jsx
-import { Link, Route, Routes } from "react-router-dom";
+import { NavLink, Route, Routes } from "react-router-dom";
 import Search from "./pages/Search";
 import SimpleForm from "./pages/SimpleForm";
 
 function App() {
+  const navLinks = [
+    { to: "/", label: "Home" },
+    { to: "/search", label: "Debounce Search" },
+    { to: "/simple-form", label: "Simple Form" },
+  ];
+
   return (
-    <div className="min-h-screen bg-gray-100 font-sans">
-      <nav className="bg-white shadow p-4 flex gap-4">
-        <Link to="/" className="text-blue-600 hover:underline">
-          Home
-        </Link>
-        <Link to="/search" className="text-blue-600 hover:underline">
-          Debouce Search
-        </Link>
-        <Link to="/simple-form" className="text-blue-600 hover:underline">
-        Simple Form
-        </Link>
+    <div className="min-h-screen bg-slate-100 font-sans">
+      <nav className="sticky top-0 z-50 border-b border-white/10 bg-[#070941]/95 px-6 py-4 shadow-xl shadow-[#070941]/20 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between">
+          <NavLink to="/" className="flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#A43B2C] text-lg font-black text-white shadow-lg shadow-[#A43B2C]/30">
+              F
+            </span>
+            <div>
+              <p className="text-base font-bold leading-none text-white">
+                Fluid Transit
+              </p>
+              <p className="mt-1 text-xs font-medium text-white/55">
+                Frontend Lab
+              </p>
+            </div>
+          </NavLink>
+
+          <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/10 p-1">
+            {navLinks.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                end={link.to === "/"}
+                className={({ isActive }) =>
+                  `rounded-full px-4 py-2 text-sm font-semibold transition ${
+                    isActive
+                      ? "bg-white text-[#070941] shadow-md"
+                      : "text-white/70 hover:bg-white/10 hover:text-white"
+                  }`
+                }
+              >
+                {link.label}
+              </NavLink>
+            ))}
+          </div>
+        </div>
       </nav>
 
-      <main className="w-full mx-auto p-4">
+      <main className="w-full mx-auto">
         <Routes>
           <Route path="/search" element={<Search />} />
           <Route path="/simple-form" element={<SimpleForm />} />
