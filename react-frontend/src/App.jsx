@@ -1,6 +1,6 @@
 // app.jsx
 import { NavLink, Route, Routes } from "react-router-dom";
-import Search from "./pages/Search";
+import Search from "./pages/search";
 import Career from "./pages/career";
 
 const navLinks = [
