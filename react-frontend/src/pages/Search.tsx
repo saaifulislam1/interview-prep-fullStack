@@ -1,9 +1,9 @@
-import React, { useMemo, useState } from "react";
-import SearcInput from "../components/debounceSearch/SearcInput.js";
+import { useMemo, useState } from "react";
+import SearchInput from "../components/debounceSearch/SearchInput.js";
 import { UserList } from "../components/debounceSearch/UserList.js";
-import { useDebouceValue } from "../hooks/useDebounceSearch.js";
+import { useDebounceValue } from "../hooks/useDebounceSearch.js";
 import type { User } from "../types/User.js";
-import { includes } from "zod";
+
 const MOCK_USERS = [
   { id: "1", name: "Aisha Rahman", email: "aisha@example.com" },
   { id: "2", name: "Rafi Ahmed", email: "rafi@example.com" },
@@ -15,32 +15,32 @@ const MOCK_USERS = [
 const Search = () => {
   const [query, setQuery] = useState<string>("");
 
-  const debouncedQuery = useDebouceValue(query);
+  const debouncedQuery = useDebounceValue(query);
 
-  const filteredUser = useMemo<User[]>(() => {
+  const filteredUsers = useMemo<User[]>(() => {
     const q = debouncedQuery.trim().toLowerCase();
     if (!q) return MOCK_USERS;
+
     return MOCK_USERS.filter((u) => {
       return (
         u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q)
       );
     });
   }, [debouncedQuery]);
+
   return (
-    <div className="w-full flex justify-center align-middle gap-10 flex-col mx-auto px-20">
-      <SearcInput value={query} onChange={setQuery} />
+    <section className="mx-auto flex w-full max-w-4xl flex-col items-center gap-8 px-6 py-12">
+      <SearchInput value={query} onChange={setQuery} />
 
-      {/* result state */}
-      <div>
-        {filteredUser.length}
+      <p className="text-sm text-slate-600">
+        {filteredUsers.length}
         <strong> people found</strong>
-      </div>
+      </p>
 
-      {/* userList */}
-      <div className="">
-        <UserList users={filteredUser} />
+      <div className="w-full">
+        <UserList users={filteredUsers} />
       </div>
-    </div>
+    </section>
   );
 };
 

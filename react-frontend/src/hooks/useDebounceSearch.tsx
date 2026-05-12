@@ -1,12 +1,17 @@
 import { useEffect, useState } from "react";
 
-export function useDebouceValue<T>(value: T, dealayMs: number = 250): T {
-  const [debouce, setDebounce] = useState<T>(value);
+export function useDebounceValue<T>(value: T, delayMs: number = 250): T {
+  const [debouncedValue, setDebouncedValue] = useState<T>(value);
 
   useEffect(() => {
-    const id: ReturnType<typeof setTimeout> = setTimeout(() => {
-      setDebounce(value);
-    }, dealayMs);
-  }, [value, dealayMs]);
-  return debouce;
+    const timeoutId = window.setTimeout(() => {
+      setDebouncedValue(value);
+    }, delayMs);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+    };
+  }, [value, delayMs]);
+
+  return debouncedValue;
 }
